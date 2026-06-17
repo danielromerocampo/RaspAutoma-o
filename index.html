@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RASP Automação — Instalações Elétricas, Automação Industrial e Painéis Elétricos</title>
+  <meta name="description" content="RASP Automação: especialistas em instalações elétricas industriais e residenciais, automação industrial, montagem de painéis elétricos, projetos elétricos, manutenção, programação de CLPs e IHMs. Atendimento técnico especializado. (11) 96398-7438." />
+  <meta name="keywords" content="automação industrial, instalações elétricas, painéis elétricos, CLP, IHM, projetos elétricos, manutenção industrial, inversores de frequência, servomotores, RASP Automação, São Paulo" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="pt-BR" />
+  <meta name="author" content="RASP Automação" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://raspautomacao.com.br/" />
+  <meta property="og:title" content="RASP Automação — Instalações Elétricas e Automação Industrial" />
+  <meta property="og:description" content="Soluções completas em instalações elétricas, automação industrial, montagem de painéis elétricos e programação de CLPs e IHMs." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RASP Automação — Automação Industrial e Elétrica" />
+  <meta name="twitter:description" content="Especialistas em instalações elétricas, automação industrial, painéis elétricos e CLPs." />
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       RESET & TOKENS DE DESIGN
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Paleta principal */
+      --vermelho:        #C8102E;
+      --vermelho-escuro: #9B0E23;
+      --vermelho-claro:  #E8294A;
+      --cinza-grafite:   #1A1A1A;
+      --cinza-escuro:    #232323;
+      --cinza-medio:     #3D3D3D;
+      --cinza-suave:     #F4F4F6;
+      --cinza-borda:     #E2E2E6;
+      --branco:          #FFFFFF;
+      --texto-escuro:    #111111;
+      --texto-medio:     #444444;
+      --texto-claro:     #777777;
+
+      /* Tipografia */
+      --font-body:    'Inter', sans-serif;
+      --font-display: 'Barlow Condensed', sans-serif;
+
+      /* Espaçamentos */
+      --space-xs:  8px;
+      --space-sm:  16px;
+      --space-md:  24px;
+      --space-lg:  48px;
+      --space-xl:  80px;
+      --space-2xl: 120px;
+
+      /* Bordas */
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --radius-full: 9999px;
+
+      /* Sombras */
+      --shadow-sm:  0 2px 8px rgba(0,0,0,0.07);
+      --shadow-md:  0 6px 24px rgba(0,0,0,0.10);
+      --shadow-lg:  0 16px 48px rgba(0,0,0,0.14);
+      --shadow-red: 0 8px 32px rgba(200,16,46,0.25);
+
+      /* Transições */
+      --ease:      cubic-bezier(0.25,0.46,0.45,0.94);
+      --ease-fast: 0.2s var(--ease);
+      --ease-slow: 0.4s var(--ease);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--texto-escuro);
+      background: var(--branco);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Tipografia base */
+    h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
+    p { line-height: 1.7; color: var(--texto-medio); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+
+    /* Acessibilidade: foco visível */
+    :focus-visible {
+      outline: 3px solid var(--vermelho);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--vermelho);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 8px; }
+
+    /* ============================================================
+       UTILITÁRIOS
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-sm);
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(200,16,46,0.10);
+      color: var(--vermelho);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--texto-escuro);
+      line-height: 1.1;
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--texto-claro);
+      max-width: 620px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--vermelho);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      transition: background var(--ease-fast), transform var(--ease-fast), box-shadow var(--ease-fast);
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--vermelho-escuro);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-red);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--texto-escuro);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--cinza-borda);
+      cursor: pointer;
+      transition: border-color var(--ease-fast), color var(--ease-fast), transform var(--ease-fast);
+    }
+    .btn-outline:hover {
+      border-color: var(--vermelho);
+      color: var(--vermelho);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-full);
+      border: 2px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: background var(--ease-fast), border-color var(--ease-fast), transform var(--ease-fast);
+    }
+    .btn-ghost-white:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Animação entrada suave */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.7s var(--ease) forwards; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    /* Intersection Observer trigger */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Divisor ornamental */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: var(--space-md);
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--cinza-borda);
+    }
+    .divider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vermelho);
+    }
+
+    /* ============================================================
+       HEADER FIXO
+    ============================================================ */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--cinza-borda);
+      transition: box-shadow var(--ease-fast);
+    }
+    #header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: var(--space-md);
+    }
+
+    /* Logotipo */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--vermelho);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: #fff;
+    }
+    .logo-text-wrap { display: flex; flex-direction: column; line-height: 1; }
+    .logo-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--texto-escuro);
+      letter-spacing: 0.01em;
+    }
+    .logo-name span { color: var(--vermelho); }
+    .logo-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--texto-claro);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Nav Desktop */
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-desktop a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--texto-medio);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: color var(--ease-fast), background var(--ease-fast);
+    }
+    .nav-desktop a:hover {
+      color: var(--vermelho);
+      background: rgba(200,16,46,0.06);
+    }
+
+    /* CTA Header */
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .header-phone {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto-escuro);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-phone svg { color: var(--vermelho); }
+
+    /* Menu hambúrguer */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      transition: background var(--ease-fast);
+      flex-shrink: 0;
+    }
+    .nav-toggle:hover { background: var(--cinza-suave); }
+    .nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--texto-escuro);
+      border-radius: 2px;
+      transition: transform var(--ease-fast), opacity var(--ease-fast);
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Nav Mobile */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      border-top: 1px solid var(--cinza-borda);
+      padding: var(--space-sm) 0;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--texto-medio);
+      padding: 14px var(--space-sm);
+      border-bottom: 1px solid var(--cinza-borda);
+      transition: color var(--ease-fast), background var(--ease-fast);
+    }
+    .nav-mobile a:last-of-type { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--vermelho); background: var(--cinza-suave); }
+    .nav-mobile .btn-primary {
+      margin: var(--space-sm);
+      justify-content: center;
+    }
+
+    /* ============================================================
+       BANNER INSTITUCIONAL PRINCIPAL
+    ============================================================ */
+    .brand-banner {
+      position: relative;
+      width: 100%;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.25)), url('assets/banner-rasp-automacao.png');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      margin-top: 72px; /* Altura do header fixo */
+      box-shadow: var(--shadow-md);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      height: 320px; /* Desktop: entre 260px e 380px */
+      transition: height var(--ease-slow);
+    }
+
+    @media (max-width: 1024px) {
+      .brand-banner {
+        height: 260px; /* Tablet: entre 220px e 300px */
+      }
+    }
+
+    @media (max-width: 768px) {
+      .brand-banner {
+        height: 190px; /* Mobile: entre 160px e 220px */
+      }
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #inicio {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding-top: 0;
+      overflow: hidden;
+      background: var(--cinza-grafite);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.18;
+      filter: grayscale(40%);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26,26,26,0.97) 0%,
+        rgba(26,26,26,0.88) 50%,
+        rgba(200,16,46,0.12) 100%
+      );
+    }
+
+    /* Padrão de grade técnica */
+    .hero-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: var(--space-xl) 0;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,16,46,0.15);
+      border: 1px solid rgba(200,16,46,0.35);
+      color: #ff8095;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-md);
+    }
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--vermelho-claro);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.5); opacity: 0.6; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: var(--space-md);
+      letter-spacing: -0.01em;
+    }
+    .hero-title span { color: var(--vermelho-claro); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.75;
+      margin-bottom: var(--space-lg);
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .hero-seal svg { color: #ffd166; flex-shrink: 0; }
+
+    /* Card visual do Hero */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 8s var(--ease);
+    }
+    .hero-img-wrap:hover img { transform: scale(1.04); }
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,26,26,0.7) 0%, transparent 55%);
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: var(--space-sm);
+      left: var(--space-sm);
+      right: var(--space-sm);
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .hero-stat {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+    .hero-stat-value {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .hero-stat-label {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce-slow 2.5s ease-in-out infinite;
+    }
+    .scroll-indicator svg { animation: none; }
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+      50%       { transform: translateX(-50%) translateY(8px); opacity: 0.8; }
+    }
+
+    /* ============================================================
+       QUEM SOMOS
+    ============================================================ */
+    #quem-somos {
+      padding: var(--space-2xl) 0;
+      background: var(--branco);
+    }
+
+    .quem-somos-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .quem-somos-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .quem-somos-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .quem-somos-badge {
+      position: absolute;
+      bottom: var(--space-sm);
+      right: var(--space-sm);
+      background: var(--vermelho);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-red);
+    }
+    .quem-somos-badge-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .quem-somos-badge-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Blocos de autoridade */
+    .authority-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .authority-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: var(--space-sm);
+      background: var(--cinza-suave);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--cinza-borda);
+      transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+    }
+    .authority-item:hover {
+      border-color: var(--vermelho);
+      box-shadow: var(--shadow-sm);
+    }
+    .authority-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(200,16,46,0.10);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--vermelho);
+    }
+    .authority-icon svg { width: 20px; height: 20px; }
+    .authority-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto-escuro);
+      margin-bottom: 2px;
+    }
+    .authority-desc {
+      font-size: 0.78rem;
+      color: var(--texto-claro);
+    }
+
+    /* ============================================================
+       SERVIÇOS
+    ============================================================ */
+    #servicos {
+      padding: var(--space-2xl) 0;
+      background: var(--cinza-suave);
+    }
+
+    .servicos-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+    .servicos-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .servico-card {
+      background: var(--branco);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--cinza-borda);
+      overflow: hidden;
+      transition: transform var(--ease-slow), box-shadow var(--ease-slow), border-color var(--ease-fast);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .servico-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .servico-img {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    .servico-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .servico-card:hover .servico-img img { transform: scale(1.06); }
+
+    .servico-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
+    }
+
+    .servico-numero {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      background: var(--vermelho);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .servico-body {
+      padding: var(--space-md);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .servico-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(200,16,46,0.10);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--vermelho);
+      margin-bottom: 14px;
+      transition: background var(--ease-fast);
+    }
+    .servico-card:hover .servico-icon {
+      background: var(--vermelho);
+      color: #fff;
+    }
+    .servico-icon svg { width: 24px; height: 24px; }
+
+    .servico-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--texto-escuro);
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+      font-size: 1.1rem;
+    }
+
+    .servico-desc {
+      font-size: 0.875rem;
+      color: var(--texto-claro);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: var(--space-sm);
+    }
+
+    .servico-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--vermelho);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid var(--vermelho);
+      border-radius: var(--radius-full);
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background var(--ease-fast), color var(--ease-fast), transform var(--ease-fast);
+      text-align: center;
+      justify-content: center;
+    }
+    .servico-btn:hover {
+      background: var(--vermelho);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       DIFERENCIAIS
+    ============================================================ */
+    #diferenciais {
+      padding: var(--space-2xl) 0;
+      background: var(--cinza-grafite);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diferenciais-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .diferenciais-inner { position: relative; z-index: 2; }
+
+    .diferenciais-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+    .diferenciais-header .section-title { color: #fff; }
+    .diferenciais-header .section-subtitle { color: rgba(255,255,255,0.55); margin: 0 auto; }
+
+    .diferenciais-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-md);
+    }
+
+    .diferencial-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      transition: background var(--ease-fast), border-color var(--ease-fast), transform var(--ease-slow);
+    }
+    .diferencial-card:hover {
+      background: rgba(200,16,46,0.12);
+      border-color: rgba(200,16,46,0.4);
+      transform: translateY(-6px);
+    }
+
+    .diferencial-icon-wrap {
+      width: 64px;
+      height: 64px;
+      background: rgba(200,16,46,0.15);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-sm);
+      color: var(--vermelho-claro);
+      transition: background var(--ease-fast);
+    }
+    .diferencial-card:hover .diferencial-icon-wrap {
+      background: rgba(200,16,46,0.30);
+    }
+    .diferencial-icon-wrap svg { width: 32px; height: 32px; }
+
+    .diferencial-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+    .diferencial-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       PARCEIROS / MARCAS DE REFERÊNCIA
+    ============================================================ */
+    .partners-section {
+      padding: var(--space-xl) 0;
+      background: #F8F8FA;
+      border-top: 1px solid var(--cinza-borda);
+      border-bottom: 1px solid var(--cinza-borda);
+      overflow: hidden;
+    }
+
+    .partners-header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    .partners-header .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    }
+    .partners-header .section-subtitle {
+      margin: 0 auto;
+      max-width: 680px;
+    }
+
+    /* Wrapper do marquee — oculta overflow */
+    .partners-marquee {
+      position: relative;
+      overflow: hidden;
+      /* fade nas bordas */
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+      );
+    }
+
+    /* Faixa de logos que se move */
+    .partners-track {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      width: max-content;
+      animation: scrollPartners 32s linear infinite;
+      will-change: transform;
+    }
+    .partners-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollPartners {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-25%);
+      }
+    }
+
+    /* Card individual de logotipo */
+    .partners-logo-card {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+      height: 96px;
+      background: #fff;
+      border: 1px solid var(--cinza-borda);
+      border-radius: var(--radius-lg);
+      padding: 20px 28px;
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform var(--ease-slow),
+        box-shadow var(--ease-slow),
+        border-color var(--ease-fast);
+      cursor: default;
+    }
+    .partners-logo-card:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: var(--shadow-md);
+      border-color: var(--vermelho);
+    }
+
+    /* Logotipo em texto estilizado (placeholder premium) */
+    .partners-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+    .partners-logo-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .partners-logo-seg {
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--texto-claro);
+      white-space: nowrap;
+    }
+
+    /* Cores individuais de cada marca */
+    .brand-metaltex  .partners-logo-name { font-size: 1.3rem; color: #1a3a6b; }
+    .brand-cemar     .partners-logo-name { font-size: 1.3rem; color: #e85c00; }
+    .brand-delta     .partners-logo-name { font-size: 1.5rem; color: #003a8c; }
+    .brand-panasonic .partners-logo-name { font-size: 1.05rem; color: #003087; }
+    .brand-prysmian  .partners-logo-name { font-size: 1.15rem; color: #C8102E; }
+    .brand-weg       .partners-logo-name { font-size: 1.7rem; color: #003366; }
+
+    /* Ícone de setor por marca */
+    .brand-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    /* Texto de reforço abaixo do carrossel */
+    .partners-footer-text {
+      text-align: center;
+      margin-top: var(--space-md);
+      font-size: 0.82rem;
+      color: var(--texto-claro);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Responsividade mobile: touch scroll horizontal */
+    @media (max-width: 768px) {
+      .partners-track {
+        animation-duration: 22s;
+      }
+      .partners-logo-card {
+        width: 148px;
+        height: 80px;
+        padding: 14px 20px;
+      }
+      .brand-panasonic .partners-logo-name { font-size: 0.9rem; }
+    }
+
+    /* ============================================================
+       CTA SEÇÃO
+    ============================================================ */
+    #cta {
+      padding: var(--space-xl) 0;
+      background: linear-gradient(135deg, var(--vermelho-escuro) 0%, var(--vermelho) 60%, #e84c66 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 20px,
+          rgba(255,255,255,0.03) 20px,
+          rgba(255,255,255,0.03) 40px
+        );
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+    .cta-text {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: var(--space-lg);
+      line-height: 1.7;
+    }
+    .cta-btn-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--vermelho);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 16px 32px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      transition: transform var(--ease-fast), box-shadow var(--ease-fast);
+    }
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    /* ============================================================
+       LOCALIZAÇÃO
+    ============================================================ */
+    #localizacao {
+      padding: var(--space-2xl) 0;
+      background: var(--branco);
+    }
+
+    .localizacao-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .localizacao-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .localizacao-map-card {
+      background: var(--cinza-suave);
+      border: 1px solid var(--cinza-borda);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .map-placeholder {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #e8e8ec 0%, #d4d4db 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=800&q=70') center/cover no-repeat;
+      opacity: 0.2;
+    }
+
+    .map-pin {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      background: var(--vermelho);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: var(--shadow-red);
+      animation: pin-bounce 2.5s ease-in-out infinite;
+    }
+    .map-pin::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+    }
+    @keyframes pin-bounce {
+      0%, 100% { transform: rotate(-45deg) translateY(0); }
+      50%       { transform: rotate(-45deg) translateY(-8px); }
+    }
+
+    .map-label {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--texto-escuro);
+      text-align: center;
+    }
+    .map-label span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--texto-claro);
+      margin-top: 4px;
+    }
+
+    .map-card-body {
+      padding: var(--space-md);
+    }
+    .map-card-body h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--texto-escuro);
+      margin-bottom: 8px;
+    }
+    .map-card-body p {
+      font-size: 0.9rem;
+      color: var(--texto-claro);
+      margin-bottom: var(--space-sm);
+    }
+
+    .contato-card {
+      background: var(--cinza-grafite);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .contato-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .contato-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .contato-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: var(--space-sm);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      transition: background var(--ease-fast);
+    }
+    .contato-item:hover { background: rgba(255,255,255,0.10); }
+    .contato-item-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(200,16,46,0.20);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--vermelho-claro);
+      flex-shrink: 0;
+    }
+    .contato-item-icon svg { width: 22px; height: 22px; }
+    .contato-item-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+    .contato-item-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .contato-item-value a { color: #fff; transition: color var(--ease-fast); }
+    .contato-item-value a:hover { color: var(--vermelho-claro); }
+
+    /* ============================================================
+       FORMULÁRIO DE CONTATO
+    ============================================================ */
+    #contato {
+      padding: var(--space-2xl) 0;
+      background: var(--cinza-suave);
+    }
+
+    .contato-form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .contato-form-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--texto-escuro);
+      margin-bottom: var(--space-sm);
+    }
+    .contato-form-info p {
+      font-size: 0.95rem;
+      color: var(--texto-claro);
+      line-height: 1.7;
+      margin-bottom: var(--space-md);
+    }
+
+    .form-card {
+      background: var(--branco);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--cinza-borda);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: var(--space-sm);
+    }
+    .form-group:last-child { margin-bottom: 0; }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--texto-escuro);
+      letter-spacing: 0.02em;
+    }
+    .form-group label span { color: var(--vermelho); }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--texto-escuro);
+      background: var(--cinza-suave);
+      border: 1.5px solid var(--cinza-borda);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #b0b0b8;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--vermelho);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(200,16,46,0.10);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .form-group select { cursor: pointer; }
+
+    .form-submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: var(--font-body);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      background: #0d0d0d;
+      padding: var(--space-xl) 0 var(--space-sm);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer-brand {}
+    .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: var(--space-sm);
+    }
+    .footer-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--vermelho);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .footer-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .footer-logo-name span { color: var(--vermelho-claro); }
+    .footer-desc {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      margin-bottom: var(--space-md);
+      max-width: 320px;
+    }
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.60);
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      transition: color var(--ease-fast);
+    }
+    .footer-contact-item:hover { color: #fff; }
+    .footer-contact-item svg { color: var(--vermelho); flex-shrink: 0; }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-sm);
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      transition: color var(--ease-fast);
+    }
+    .footer-col ul li a:hover { color: #fff; }
+
+    .footer-bottom {
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .footer-copyright {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.30);
+    }
+    .footer-dev-signature {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.20);
+    }
+    .footer-dev-signature strong { color: rgba(255,255,255,0.35); }
+
+    /* ============================================================
+       BOTÃO FLUTUANTE WHATSAPP
+    ============================================================ */
+    #whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      cursor: pointer;
+      transition: transform var(--ease-fast), box-shadow var(--ease-fast);
+      animation: float-pulse 3s ease-in-out infinite;
+      border: none;
+      text-decoration: none;
+    }
+    #whatsapp-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 32px rgba(37,211,102,0.65);
+      animation: none;
+    }
+    #whatsapp-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    @keyframes float-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); transform: scale(1); }
+      50%       { box-shadow: 0 6px 32px rgba(37,211,102,0.7); transform: scale(1.05); }
+    }
+
+    .float-tooltip {
+      position: absolute;
+      right: 70px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--cinza-grafite);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ease-fast);
+    }
+    #whatsapp-float:hover .float-tooltip { opacity: 1; }
+
+    /* ============================================================
+       RESPONSIVIDADE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: var(--space-lg); }
+      .hero-visual { display: none; }
+      .hero-content { padding: var(--space-lg) 0; }
+      .quem-somos-inner { grid-template-columns: 1fr; gap: var(--space-lg); }
+      .quem-somos-img-wrap { aspect-ratio: 16/9; }
+      .servicos-grid { grid-template-columns: repeat(2, 1fr); }
+      .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --space-xl: 60px;
+        --space-2xl: 80px;
+      }
+      .nav-desktop, .header-phone { display: none; }
+      .nav-toggle { display: flex; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .diferenciais-grid { grid-template-columns: 1fr 1fr; }
+      .localizacao-grid { grid-template-columns: 1fr; }
+      .contato-form-wrap { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: var(--space-lg); }
+      .authority-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-ghost-white { justify-content: center; }
+      .cta-btn-group { flex-direction: column; align-items: center; }
+    }
+
+    @media (max-width: 480px) {
+      .diferenciais-grid { grid-template-columns: 1fr; }
+      #whatsapp-float { bottom: 20px; right: 20px; width: 54px; height: 54px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip navigation para acessibilidade -->
+  <a class="skip-link" href="#inicio">Pular para o conteúdo principal</a>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header id="header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logotipo -->
+        <a class="logo-wrap" href="#inicio" aria-label="RASP Automação - Ir para o início">
+          <div class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">RASP <span>Automação</span></span>
+            <span class="logo-tag">Soluções Industriais</span>
+          </div>
+        </a>
+
+        <!-- Nav Desktop -->
+        <nav class="nav-desktop" role="navigation" aria-label="Menu principal">
+          <a href="#inicio">Início</a>
+          <a href="#parceiros">Parceiros</a>
+          <a href="#quem-somos">Quem Somos</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <!-- Header CTA -->
+        <div class="header-cta">
+          <a href="tel:11963987438" class="header-phone" aria-label="Ligar para (11) 96398-7438">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.34h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            (11) 96398-7438
+          </a>
+          <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20falar%20com%20um%20especialista."
+             target="_blank" rel="noopener noreferrer"
+             class="btn-primary"
+             aria-label="Abrir WhatsApp da RASP Automação"
+             id="header-whatsapp-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+            </svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+
+        <!-- Botão hambúrguer -->
+        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-mobile">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Nav Mobile -->
+      <nav class="nav-mobile" id="nav-mobile" role="navigation" aria-label="Menu mobile">
+        <a href="#inicio"      id="mn-inicio">Início</a>
+        <a href="#parceiros"   id="mn-parceiros">Parceiros</a>
+        <a href="#quem-somos" id="mn-quem">Quem Somos</a>
+        <a href="#servicos"   id="mn-servicos">Serviços</a>
+        <a href="#diferenciais" id="mn-diferenciais">Diferenciais</a>
+        <a href="#localizacao" id="mn-localizacao">Localização</a>
+        <a href="#contato"    id="mn-contato">Contato</a>
+        <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20falar%20com%20um%20especialista."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-primary"
+           id="mobile-whatsapp-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+          </svg>
+          Falar no WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <main>
+    <!-- Banner institucional premium RASP Automação -->
+    <section class="brand-banner" aria-label="Banner institucional da RASP Automação com cidade iluminada, raios e slogan Uma empresa em conexão com sua automação"></section>
+
+    <section id="inicio" aria-label="Seção principal">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-inner">
+            <!-- Texto -->
+            <div>
+              <div class="hero-badge fade-up">
+                <span class="hero-badge-dot" aria-hidden="true"></span>
+                Atendimento técnico especializado
+              </div>
+
+              <h1 class="hero-title fade-up delay-1">
+                Automação,<br>
+                instalações elétricas<br>
+                e <span>painéis industriais</span><br>
+                com precisão técnica.
+              </h1>
+
+              <p class="hero-sub fade-up delay-2">
+                Soluções completas para instalações elétricas industriais e residenciais, automação, montagem de painéis, projetos elétricos, manutenção e programação de CLPs e IHMs.
+              </p>
+
+              <div class="hero-actions fade-up delay-3">
+                <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20um%20orçamento."
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-primary"
+                   id="hero-wpp-btn"
+                   aria-label="Solicitar orçamento pelo WhatsApp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                  </svg>
+                  Solicitar orçamento pelo WhatsApp
+                </a>
+
+                <a href="https://maps.google.com/?q=RASP+Automação"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-ghost-white"
+                   id="hero-maps-btn"
+                   aria-label="Ver localização no Google Maps">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  Ver localização no Google Maps
+                </a>
+              </div>
+
+              <div class="hero-seal fade-up delay-4" aria-label="Atendimento técnico especializado disponível">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                Atendimento técnico especializado · Soluções sob medida · Compromisso com segurança
+              </div>
+            </div>
+
+            <!-- Visual card -->
+            <div class="hero-visual fade-up delay-3" aria-hidden="true">
+              <div class="hero-img-wrap">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80"
+                     alt="Técnico trabalhando em painel elétrico industrial"
+                     loading="eager" />
+                <div class="hero-img-overlay"></div>
+                <div class="hero-stats">
+                  <div class="hero-stat">
+                    <div class="hero-stat-value">+10</div>
+                    <div class="hero-stat-label">Anos de exp.</div>
+                  </div>
+                  <div class="hero-stat">
+                    <div class="hero-stat-value">IEC</div>
+                    <div class="hero-stat-label">61131-3</div>
+                  </div>
+                  <div class="hero-stat">
+                    <div class="hero-stat-value">24h</div>
+                    <div class="hero-stat-label">Suporte</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Rolar</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PARCEIROS / MARCAS DE REFERÊNCIA
+    ============================================================ -->
+    <section id="parceiros" class="partners-section" aria-labelledby="parceiros-titulo">
+      <div class="container">
+        <div class="partners-header reveal">
+          <span class="section-tag">Ecossistema técnico</span>
+          <h2 class="section-title" id="parceiros-titulo">
+            Marcas de referência no setor elétrico e de automação
+          </h2>
+          <p class="section-subtitle">
+            A RASP Automação trabalha com soluções, componentes e tecnologias reconhecidas no mercado elétrico e industrial.
+          </p>
+        </div>
+      </div>
+
+      <!-- Carrossel marquee infinito -->
+      <div
+        class="partners-marquee"
+        role="region"
+        aria-label="Marcas e tecnologias de referência da RASP Automação"
+        aria-roledescription="carrossel"
+      >
+        <div class="partners-track" id="partners-track">
+
+          <!-- === GRUPO ORIGINAL === -->
+
+          <!-- Metaltex -->
+          <div class="partners-logo-card brand-metaltex" aria-label="Metaltex">
+            <div class="partners-logo">
+              <span class="brand-icon" aria-hidden="true">⚙️</span>
+              <span class="partners-logo-name">Metaltex</span>
+              <span class="partners-logo-seg">Eletrocalhas &amp; Suportes</span>
+            </div>
+          </div>
+
+          <!-- Cemar -->
+          <div class="partners-logo-card brand-cemar" aria-label="Cemar">
+            <div class="partners-logo">
+              <span class="brand-icon" aria-hidden="true">🔌</span>
+              <span class="partners-logo-name">Cemar</span>
+              <span class="partners-logo-seg">Condutores Elétricos</span>
+            </div>
+          </div>
+
+          <!-- Delta -->
+          <div class="partners-logo-card brand-delta" aria-label="Delta">
+            <div class="partners-logo">
+              <span class="brand-icon" aria-hidden="true">🔋</span>
+              <span class="partners-logo-name">Delta</span>
+              <span class="partners-logo-seg">Inversores &amp; UPS</span>
+            </div>
+          </div>
+
+          <!-- Panasonic -->
+          <div class="partners-logo-card brand-panasonic" aria-label="Panasonic">
+            <div class="partners-logo">
+              <span class="brand-icon" aria-hidden="true">🤖</span>
+              <span class="partners-logo-name">Panasonic</span>
+              <span class="partners-logo-seg">Servomotores &amp; CLP</span>
+            </div>
+          </div>
+
+          <!-- Prysmian -->
+          <div class="partners-logo-card brand-prysmian" aria-label="Prysmian">
+            <div class="partners-logo">
+              <span class="brand-icon" aria-hidden="true">🔴</span>
+              <span class="partners-logo-name">Prysmian</span>
+              <span class="partners-logo-seg">Cabos Industriais</span>
+            </div>
+          </div>
+
+          <!-- WEG -->
+          <div class="partners-logo-card brand-weg" aria-label="WEG">
+            <div class="partners-logo">
+              <span class="brand-icon" aria-hidden="true">⚡</span>
+              <span class="partners-logo-name">WEG</span>
+              <span class="partners-logo-seg">Motores &amp; Automação</span>
+            </div>
+          </div>
+
+          <!-- === DUPLICATA 1 para efeito infinito === -->
+
+          <div class="partners-logo-card brand-metaltex" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">⚙️</span>
+              <span class="partners-logo-name">Metaltex</span>
+              <span class="partners-logo-seg">Eletrocalhas &amp; Suportes</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-cemar" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔌</span>
+              <span class="partners-logo-name">Cemar</span>
+              <span class="partners-logo-seg">Condutores Elétricos</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-delta" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔋</span>
+              <span class="partners-logo-name">Delta</span>
+              <span class="partners-logo-seg">Inversores &amp; UPS</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-panasonic" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🤖</span>
+              <span class="partners-logo-name">Panasonic</span>
+              <span class="partners-logo-seg">Servomotores &amp; CLP</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-prysmian" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔴</span>
+              <span class="partners-logo-name">Prysmian</span>
+              <span class="partners-logo-seg">Cabos Industriais</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-weg" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">⚡</span>
+              <span class="partners-logo-name">WEG</span>
+              <span class="partners-logo-seg">Motores &amp; Automação</span>
+            </div>
+          </div>
+          
+          <!-- === DUPLICATA 2 para preencher janelas muito largas === -->
+
+          <div class="partners-logo-card brand-metaltex" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">⚙️</span>
+              <span class="partners-logo-name">Metaltex</span>
+              <span class="partners-logo-seg">Eletrocalhas &amp; Suportes</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-cemar" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔌</span>
+              <span class="partners-logo-name">Cemar</span>
+              <span class="partners-logo-seg">Condutores Elétricos</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-delta" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔋</span>
+              <span class="partners-logo-name">Delta</span>
+              <span class="partners-logo-seg">Inversores &amp; UPS</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-panasonic" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🤖</span>
+              <span class="partners-logo-name">Panasonic</span>
+              <span class="partners-logo-seg">Servomotores &amp; CLP</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-prysmian" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔴</span>
+              <span class="partners-logo-name">Prysmian</span>
+              <span class="partners-logo-seg">Cabos Industriais</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-weg" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">⚡</span>
+              <span class="partners-logo-name">WEG</span>
+              <span class="partners-logo-seg">Motores &amp; Automação</span>
+            </div>
+          </div>
+          
+          <!-- === DUPLICATA 3 para garantir 1/4 (translateX de -25%) ou recalcular width === -->
+
+          <div class="partners-logo-card brand-metaltex" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">⚙️</span>
+              <span class="partners-logo-name">Metaltex</span>
+              <span class="partners-logo-seg">Eletrocalhas &amp; Suportes</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-cemar" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔌</span>
+              <span class="partners-logo-name">Cemar</span>
+              <span class="partners-logo-seg">Condutores Elétricos</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-delta" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔋</span>
+              <span class="partners-logo-name">Delta</span>
+              <span class="partners-logo-seg">Inversores &amp; UPS</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-panasonic" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🤖</span>
+              <span class="partners-logo-name">Panasonic</span>
+              <span class="partners-logo-seg">Servomotores &amp; CLP</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-prysmian" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">🔴</span>
+              <span class="partners-logo-name">Prysmian</span>
+              <span class="partners-logo-seg">Cabos Industriais</span>
+            </div>
+          </div>
+
+          <div class="partners-logo-card brand-weg" aria-hidden="true">
+            <div class="partners-logo">
+              <span class="brand-icon">⚡</span>
+              <span class="partners-logo-name">WEG</span>
+              <span class="partners-logo-seg">Motores &amp; Automação</span>
+            </div>
+          </div>
+
+        </div><!-- /partners-track -->
+      </div><!-- /partners-marquee -->
+
+      <div class="container">
+        <p class="partners-footer-text">
+          Componentes e tecnologias reconhecidas para aplicações elétricas, industriais e de automação.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         QUEM SOMOS
+    ============================================================ -->
+    <section id="quem-somos" aria-labelledby="quem-somos-titulo">
+      <div class="container">
+        <div class="quem-somos-inner">
+          <!-- Imagem -->
+          <div class="reveal">
+            <div class="quem-somos-img-wrap">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80"
+                   alt="Montagem e inspeção de painel elétrico industrial RASP Automação"
+                   loading="lazy" />
+              <div class="quem-somos-badge" aria-label="Mais de 10 anos de experiência">
+                <div class="quem-somos-badge-value">+10</div>
+                <div class="quem-somos-badge-label">Anos de experiência</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="reveal">
+            <span class="section-tag" aria-label="Seção: Quem Somos">Quem Somos</span>
+            <h2 class="section-title" id="quem-somos-titulo">
+              Especialistas em elétrica e automação industrial
+            </h2>
+            <p style="margin-bottom: 24px;">
+              RASP Automação é uma empresa especializada em instalações elétricas, automação industrial, montagem de painéis elétricos, projetos industriais, manutenção técnica e programação de CLPs e IHMs. Atuamos com foco em <strong>segurança, eficiência, precisão</strong> e soluções sob medida para cada necessidade.
+            </p>
+            <p style="margin-bottom: 32px;">
+              Nossa equipe técnica entrega resultados reais — da concepção do projeto à entrega final — com responsabilidade e comprometimento com cada cliente.
+            </p>
+
+            <div class="authority-grid" role="list" aria-label="Nossos diferenciais de autoridade">
+              <div class="authority-item reveal" role="listitem">
+                <div class="authority-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="authority-title">Soluções industriais e residenciais</div>
+                  <div class="authority-desc">Atendemos desde residências até grandes plantas industriais</div>
+                </div>
+              </div>
+
+              <div class="authority-item reveal" role="listitem">
+                <div class="authority-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="authority-title">Atendimento técnico especializado</div>
+                  <div class="authority-desc">Equipe qualificada com profundo conhecimento técnico</div>
+                </div>
+              </div>
+
+              <div class="authority-item reveal" role="listitem">
+                <div class="authority-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="authority-title">Projetos sob medida</div>
+                  <div class="authority-desc">Desenvolvemos cada projeto para a necessidade do cliente</div>
+                </div>
+              </div>
+
+              <div class="authority-item reveal" role="listitem">
+                <div class="authority-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="authority-title">Compromisso com segurança</div>
+                  <div class="authority-desc">Normas técnicas e eficiência em cada entrega</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVIÇOS
+    ============================================================ -->
+    <section id="servicos" aria-labelledby="servicos-titulo">
+      <div class="container">
+        <div class="servicos-header">
+          <span class="section-tag">Nossos Serviços</span>
+          <h2 class="section-title" id="servicos-titulo">Soluções completas para a sua necessidade</h2>
+          <p class="section-subtitle">
+            Da instalação elétrica à programação de CLPs — entregamos excelência técnica em cada etapa do projeto.
+          </p>
+        </div>
+
+        <div class="servicos-grid" role="list" aria-label="Lista de serviços da RASP Automação">
+
+          <!-- Card 1: Instalações Elétricas -->
+          <article class="servico-card reveal" role="listitem" aria-labelledby="s1-title">
+            <div class="servico-img">
+              <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80"
+                   alt="Instalação elétrica industrial com eletrocalhas e cabos"
+                   loading="lazy" />
+              <div class="servico-img-overlay" aria-hidden="true"></div>
+              <span class="servico-numero" aria-hidden="true">01</span>
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h3 class="servico-title" id="s1-title">Instalações Elétricas</h3>
+              <p class="servico-desc">
+                Instalações elétricas industriais e residenciais, eletrocalhas, quadros elétricos, alimentação de máquinas, iluminação e DPS.
+              </p>
+              <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20um%20orçamento%20para%20Instalações%20Elétricas."
+                 target="_blank" rel="noopener noreferrer"
+                 class="servico-btn"
+                 id="s1-btn"
+                 aria-label="Solicitar orçamento para Instalações Elétricas via WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                Solicitar orçamento
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Controle e Automação -->
+          <article class="servico-card reveal" role="listitem" aria-labelledby="s2-title">
+            <div class="servico-img">
+              <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&q=80"
+                   alt="Painel de controle com CLPs e IHMs industriais"
+                   loading="lazy" />
+              <div class="servico-img-overlay" aria-hidden="true"></div>
+              <span class="servico-numero" aria-hidden="true">02</span>
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                </svg>
+              </div>
+              <h3 class="servico-title" id="s2-title">Controle e Automação</h3>
+              <p class="servico-desc">
+                Soluções para controle de movimento, servomotores, inversores de frequência, CLPs, IHMs e automação de máquinas e processos industriais.
+              </p>
+              <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20um%20orçamento%20para%20Controle%20e%20Automação."
+                 target="_blank" rel="noopener noreferrer"
+                 class="servico-btn"
+                 id="s2-btn"
+                 aria-label="Solicitar orçamento para Controle e Automação via WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                Solicitar orçamento
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Montagem de Painéis -->
+          <article class="servico-card reveal" role="listitem" aria-labelledby="s3-title">
+            <div class="servico-img">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80"
+                   alt="Montagem técnica de painel elétrico com diagramação"
+                   loading="lazy" />
+              <div class="servico-img-overlay" aria-hidden="true"></div>
+              <span class="servico-numero" aria-hidden="true">03</span>
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <h3 class="servico-title" id="s3-title">Montagem de Painéis Elétricos</h3>
+              <p class="servico-desc">
+                Montagem, retrofit e organização técnica de painéis elétricos, com diagramação de esquemas elétricos completos.
+              </p>
+              <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20um%20orçamento%20para%20Montagem%20de%20Painéis%20Elétricos."
+                 target="_blank" rel="noopener noreferrer"
+                 class="servico-btn"
+                 id="s3-btn"
+                 aria-label="Solicitar orçamento para Montagem de Painéis Elétricos via WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                Solicitar orçamento
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Projetos Elétricos -->
+          <article class="servico-card reveal" role="listitem" aria-labelledby="s4-title">
+            <div class="servico-img">
+              <img src="https://images.unsplash.com/photo-1533749047139-189de3cf06d3?w=600&q=80"
+                   alt="Engenheiro analisando projeto elétrico industrial"
+                   loading="lazy" />
+              <div class="servico-img-overlay" aria-hidden="true"></div>
+              <span class="servico-numero" aria-hidden="true">04</span>
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+              </div>
+              <h3 class="servico-title" id="s4-title">Projetos Elétricos</h3>
+              <p class="servico-desc">
+                Desenvolvimento de projetos elétricos conforme a necessidade da aplicação, transformando processos em soluções técnicas reais.
+              </p>
+              <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20um%20orçamento%20para%20Projetos%20Elétricos."
+                 target="_blank" rel="noopener noreferrer"
+                 class="servico-btn"
+                 id="s4-btn"
+                 aria-label="Solicitar orçamento para Projetos Elétricos via WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                Solicitar orçamento
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5: Manutenção -->
+          <article class="servico-card reveal" role="listitem" aria-labelledby="s5-title">
+            <div class="servico-img">
+              <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?w=600&q=80"
+                   alt="Técnico realizando manutenção em sistema elétrico industrial"
+                   loading="lazy" />
+              <div class="servico-img-overlay" aria-hidden="true"></div>
+              <span class="servico-numero" aria-hidden="true">05</span>
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </div>
+              <h3 class="servico-title" id="s5-title">Manutenção em Geral</h3>
+              <p class="servico-desc">
+                Manutenção de máquinas, sistemas elétricos industriais e residenciais, manutenção preventiva, corretiva e upgrades.
+              </p>
+              <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20um%20orçamento%20para%20Manutenção%20em%20Geral."
+                 target="_blank" rel="noopener noreferrer"
+                 class="servico-btn"
+                 id="s5-btn"
+                 aria-label="Solicitar orçamento para Manutenção em Geral via WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                Solicitar orçamento
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6: Programação CLPs e IHMs -->
+          <article class="servico-card reveal" role="listitem" aria-labelledby="s6-title">
+            <div class="servico-img">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80"
+                   alt="Programação de CLPs e IHMs em ambiente industrial"
+                   loading="lazy" />
+              <div class="servico-img-overlay" aria-hidden="true"></div>
+              <span class="servico-numero" aria-hidden="true">06</span>
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </div>
+              <h3 class="servico-title" id="s6-title">Programação de CLPs e IHMs</h3>
+              <p class="servico-desc">
+                Programação de CLPs e IHMs conforme a aplicação do cliente e em conformidade com a norma IEC 61131-3.
+              </p>
+              <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20um%20orçamento%20para%20Programação%20de%20CLPs%20e%20IHMs."
+                 target="_blank" rel="noopener noreferrer"
+                 class="servico-btn"
+                 id="s6-btn"
+                 aria-label="Solicitar orçamento para Programação de CLPs e IHMs via WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                Solicitar orçamento
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIFERENCIAIS
+    ============================================================ -->
+    <section id="diferenciais" aria-labelledby="diferenciais-titulo">
+      <div class="diferenciais-pattern" aria-hidden="true"></div>
+      <div class="container diferenciais-inner">
+        <div class="diferenciais-header reveal">
+          <span class="section-tag" style="background:rgba(200,16,46,0.2); color:#ff8095;">Por que escolher a RASP</span>
+          <h2 class="section-title" id="diferenciais-titulo">Nossos diferenciais técnicos</h2>
+          <p class="section-subtitle">
+            Entregamos mais do que um serviço — entregamos confiança, segurança e resultados duradouros.
+          </p>
+        </div>
+
+        <div class="diferenciais-grid" role="list" aria-label="Diferenciais da RASP Automação">
+
+          <div class="diferencial-card reveal" role="listitem">
+            <div class="diferencial-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="diferencial-title">Segurança Técnica</h3>
+            <p class="diferencial-desc">
+              Todos os projetos seguem rigorosamente as normas técnicas brasileiras e internacionais, garantindo segurança e conformidade.
+            </p>
+          </div>
+
+          <div class="diferencial-card reveal" role="listitem">
+            <div class="diferencial-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="diferencial-title">Soluções sob Medida</h3>
+            <p class="diferencial-desc">
+              Cada cliente é único. Desenvolvemos projetos personalizados que atendem exatamente à sua necessidade e ao seu processo.
+            </p>
+          </div>
+
+          <div class="diferencial-card reveal" role="listitem">
+            <div class="diferencial-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <h3 class="diferencial-title">Atendimento Ágil</h3>
+            <p class="diferencial-desc">
+              Respondemos rápido e agimos com precisão. Valorizamos o tempo do cliente e entregamos dentro dos prazos combinados.
+            </p>
+          </div>
+
+          <div class="diferencial-card reveal" role="listitem">
+            <div class="diferencial-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <h3 class="diferencial-title">Experiência Industrial</h3>
+            <p class="diferencial-desc">
+              Ampla experiência em automação e elétrica industrial, com domínio de CLPs, IHMs, inversores e projetos de grande porte.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CTA
+    ============================================================ -->
+    <section id="cta" aria-labelledby="cta-titulo">
+      <div class="cta-bg-pattern" aria-hidden="true"></div>
+      <div class="container cta-inner reveal">
+        <h2 class="cta-title" id="cta-titulo">
+          Precisa de uma solução elétrica<br>ou de automação confiável?
+        </h2>
+        <p class="cta-text">
+          Fale agora com a RASP Automação e solicite uma avaliação técnica gratuita. Nossa equipe está pronta para atendê-lo.
+        </p>
+        <div class="cta-btn-group">
+          <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20solicitar%20uma%20avaliação%20técnica."
+             target="_blank" rel="noopener noreferrer"
+             class="btn-white"
+             id="cta-wpp-btn"
+             aria-label="Entrar em contato pelo WhatsApp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+            </svg>
+            Entrar em contato pelo WhatsApp
+          </a>
+          <a href="tel:11963987438" class="btn-ghost-white" id="cta-phone-btn" aria-label="Ligar para (11) 96398-7438">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.34h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            (11) 96398-7438
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LOCALIZAÇÃO
+    ============================================================ -->
+    <section id="localizacao" aria-labelledby="localizacao-titulo">
+      <div class="container">
+        <div class="localizacao-header reveal">
+          <span class="section-tag">Onde Estamos</span>
+          <h2 class="section-title" id="localizacao-titulo">Encontre a RASP Automação</h2>
+          <p class="section-subtitle" style="margin: 0 auto;">
+            Atendemos clientes em São Paulo e região. Entre em contato e agende uma visita técnica.
+          </p>
+        </div>
+
+        <div class="localizacao-grid">
+          <!-- Mapa -->
+          <div class="localizacao-map-card reveal" aria-label="Localização da RASP Automação">
+            <div class="map-placeholder" aria-hidden="true">
+              <div class="map-pin"></div>
+              <div class="map-label">
+                RASP Automação
+                <span>São Paulo, SP — Brasil</span>
+              </div>
+            </div>
+            <div class="map-card-body">
+              <h3>📍 RASP Automação</h3>
+              <p>São Paulo, SP — Brasil<br>Atendemos toda a região metropolitana.</p>
+              <a href="https://maps.google.com/?q=RASP+Automação+São+Paulo"
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-primary"
+                 id="maps-btn"
+                 style="display:inline-flex;"
+                 aria-label="Abrir localização no Google Maps">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                Abrir no Google Maps
+              </a>
+            </div>
+          </div>
+
+          <!-- Contato -->
+          <div class="contato-card reveal" aria-label="Informações de contato RASP Automação">
+            <div>
+              <h3>Fale conosco</h3>
+              <p>Resposta rápida. Atendimento técnico especializado para a sua necessidade.</p>
+            </div>
+
+            <div>
+              <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20falar%20com%20um%20especialista."
+                 target="_blank" rel="noopener noreferrer"
+                 class="contato-item"
+                 id="contato-wpp-link"
+                 aria-label="Contato via WhatsApp: (11) 96398-7438">
+                <div class="contato-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contato-item-label">WhatsApp</div>
+                  <div class="contato-item-value">(11) 96398-7438</div>
+                </div>
+              </a>
+            </div>
+
+            <div>
+              <a href="tel:11963987438" class="contato-item" id="contato-phone-link" aria-label="Ligar: (11) 96398-7438">
+                <div class="contato-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.34h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contato-item-label">Telefone</div>
+                  <div class="contato-item-value">(11) 96398-7438</div>
+                </div>
+              </a>
+            </div>
+
+            <div>
+              <a href="mailto:contato@raspautomacao.com.br" class="contato-item" id="contato-email-link" aria-label="Enviar e-mail para contato@raspautomacao.com.br">
+                <div class="contato-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contato-item-label">E-mail</div>
+                  <div class="contato-item-value">
+                    <a href="mailto:contato@raspautomacao.com.br">contato@raspautomacao.com.br</a>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20agendar%20uma%20visita%20técnica."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-primary"
+               id="agendar-visita-btn"
+               style="justify-content:center;"
+               aria-label="Agendar visita técnica via WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+              </svg>
+              Agendar visita técnica
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FORMULÁRIO DE CONTATO
+    ============================================================ -->
+    <section id="contato" aria-labelledby="form-titulo">
+      <div class="container">
+        <div class="contato-form-wrap">
+          <!-- Info lateral -->
+          <div class="reveal">
+            <span class="section-tag">Contato</span>
+            <h2 id="form-titulo">Envie sua mensagem pelo WhatsApp</h2>
+            <p>Preencha o formulário e sua mensagem será enviada automaticamente para o nosso WhatsApp, com todos os dados formatados para um atendimento mais ágil.</p>
+
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top: 8px;">
+              <div style="display:flex; align-items:center; gap:10px; color:var(--texto-medio); font-size:.9rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--vermelho)" stroke-width="2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                Resposta rápida
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; color:var(--texto-medio); font-size:.9rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--vermelho)" stroke-width="2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                Atendimento técnico especializado
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; color:var(--texto-medio); font-size:.9rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--vermelho)" stroke-width="2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                Orçamento sem compromisso
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário -->
+          <div class="form-card reveal">
+            <form id="contato-form" novalidate aria-label="Formulário de contato RASP Automação">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nome">Nome <span aria-hidden="true">*</span></label>
+                  <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required autocomplete="name" aria-required="true" />
+                </div>
+                <div class="form-group">
+                  <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email" aria-required="true" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="telefone">Telefone <span aria-hidden="true">*</span></label>
+                  <input type="tel" id="telefone" name="telefone" placeholder="(11) 9 0000-0000" required autocomplete="tel" aria-required="true" />
+                </div>
+                <div class="form-group">
+                  <label for="servico">Serviço desejado <span aria-hidden="true">*</span></label>
+                  <select id="servico" name="servico" required aria-required="true">
+                    <option value="" disabled selected>Selecione o serviço</option>
+                    <option value="Instalações Elétricas">Instalações Elétricas</option>
+                    <option value="Controle e Automação">Controle e Automação</option>
+                    <option value="Montagem de Painéis Elétricos">Montagem de Painéis Elétricos</option>
+                    <option value="Projetos Elétricos">Projetos Elétricos</option>
+                    <option value="Manutenção em Geral">Manutenção em Geral</option>
+                    <option value="Programação de CLPs e IHMs">Programação de CLPs e IHMs</option>
+                    <option value="Outro">Outro</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
+                <textarea id="mensagem" name="mensagem" placeholder="Descreva brevemente sua necessidade ou projeto..." required aria-required="true"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary form-submit-btn" id="form-submit-btn" aria-label="Enviar formulário pelo WhatsApp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                Enviar pelo WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer" role="contentinfo" aria-label="Rodapé RASP Automação">
+    <div class="container">
+      <div class="footer-top">
+
+        <!-- Marca -->
+        <div class="footer-brand">
+          <div class="footer-logo-wrap">
+            <div class="footer-logo-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div class="footer-logo-name">RASP <span>Automação</span></div>
+          </div>
+          <p class="footer-desc">
+            Especialistas em instalações elétricas, automação industrial, montagem de painéis elétricos e programação de CLPs e IHMs. Segurança, eficiência e soluções sob medida.
+          </p>
+          <a href="tel:11963987438" class="footer-contact-item" aria-label="Ligar: (11) 96398-7438">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.34h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            (11) 96398-7438
+          </a>
+          <a href="mailto:contato@raspautomacao.com.br" class="footer-contact-item" aria-label="E-mail: contato@raspautomacao.com.br">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            contato@raspautomacao.com.br
+          </a>
+        </div>
+
+        <!-- Links Serviços -->
+        <div class="footer-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#servicos">Instalações Elétricas</a></li>
+            <li><a href="#servicos">Controle e Automação</a></li>
+            <li><a href="#servicos">Montagem de Painéis</a></li>
+            <li><a href="#servicos">Projetos Elétricos</a></li>
+            <li><a href="#servicos">Manutenção em Geral</a></li>
+            <li><a href="#servicos">Programação de CLPs/IHMs</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="footer-col">
+          <h4>Links rápidos</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#quem-somos">Quem Somos</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#localizacao">Localização</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="https://wa.me/5511963987438" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          2026 © RASP Automação — Todos os direitos reservados.
+        </p>
+        <p class="footer-dev-signature">
+          Desenvolvido por <strong>Daniel José Romero Campo</strong> — Desenvolvedor Sênior Google Antigravity.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       BOTÃO FLUTUANTE WHATSAPP
+  ============================================================ -->
+  <a href="https://wa.me/5511963987438?text=Olá%2C%20vim%20pelo%20site%20da%20RASP%20Automação%20e%20gostaria%20de%20falar%20com%20um%20especialista."
+     target="_blank" rel="noopener noreferrer"
+     id="whatsapp-float"
+     aria-label="Abrir WhatsApp — Falar com especialista da RASP Automação"
+     role="link">
+    <span class="float-tooltip" aria-hidden="true">Falar com especialista</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // -------------------------------------------------------------------
+    // 1. MENU HAMBÚRGUER
+    // -------------------------------------------------------------------
+    const navToggle = document.getElementById('nav-toggle');
+    const navMobile = document.getElementById('nav-mobile');
+
+    function toggleMenu(open) {
+      navToggle.classList.toggle('open', open);
+      navMobile.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMobile.classList.contains('open');
+      toggleMenu(!isOpen);
+    });
+
+    // Fechar menu ao clicar em link mobile
+    navMobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // Fechar com tecla Esc
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navMobile.classList.contains('open')) toggleMenu(false);
+    });
+
+    // -------------------------------------------------------------------
+    // 2. HEADER SCROLL (shadow ao rolar)
+    // -------------------------------------------------------------------
+    const header = document.getElementById('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // -------------------------------------------------------------------
+    // 3. INTERSECTION OBSERVER (animações de entrada)
+    // -------------------------------------------------------------------
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // -------------------------------------------------------------------
+    // 4. FORMULÁRIO → WHATSAPP
+    // -------------------------------------------------------------------
+    document.getElementById('contato-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nome      = (document.getElementById('nome').value || '').trim();
+      const email     = (document.getElementById('email').value || '').trim();
+      const telefone  = (document.getElementById('telefone').value || '').trim();
+      const servico   = (document.getElementById('servico').value || '').trim();
+      const mensagem  = (document.getElementById('mensagem').value || '').trim();
+
+      if (!nome || !telefone || !servico) {
+        alert('Por favor, preencha os campos obrigatórios: Nome, Telefone e Serviço desejado.');
+        return;
+      }
+
+      const msg = [
+        '📋 *Nova mensagem via site — RASP Automação*',
+        '',
+        `👤 *Nome:* ${nome}`,
+        email    ? `📧 *E-mail:* ${email}` : null,
+        `📱 *Telefone:* ${telefone}`,
+        `🔧 *Serviço desejado:* ${servico}`,
+        mensagem ? `💬 *Mensagem:* ${mensagem}` : null,
+        '',
+        '_Mensagem enviada pelo formulário do site._'
+      ].filter(Boolean).join('\n');
+
+      const url = `https://wa.me/5511963987438?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // -------------------------------------------------------------------
+    // 5. MÁSCARA TELEFONE (formulário)
+    // -------------------------------------------------------------------
+    document.getElementById('telefone').addEventListener('input', function () {
+      let v = this.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+      } else if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{4})(\d*)$/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d*)$/, '($1) $2');
+      }
+      this.value = v;
+    });
+
+    // -------------------------------------------------------------------
+    // 6. ACTIVE NAV LINK on scroll
+    // -------------------------------------------------------------------
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-desktop a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${id}`
+              ? 'var(--vermelho)'
+              : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    // -------------------------------------------------------------------
+    // 7. CARROSSEL DE MARCAS (Acessibilidade e Controle)
+    // -------------------------------------------------------------------
+    const partnersTrack = document.getElementById('partners-track');
+    if (partnersTrack) {
+      // Pausa a animação se o usuário prefere movimento reduzido
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        partnersTrack.style.animationPlayState = 'paused';
+      }
+
+      // Adiciona suporte a pause no touch para mobile
+      partnersTrack.addEventListener('touchstart', () => {
+        partnersTrack.style.animationPlayState = 'paused';
+      }, {passive: true});
+      
+      partnersTrack.addEventListener('touchend', () => {
+        if (!prefersReducedMotion) {
+          partnersTrack.style.animationPlayState = 'running';
+        }
+      }, {passive: true});
+    }
+  </script>
+
+</body>
+</html>
